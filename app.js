@@ -305,6 +305,6 @@ setInterval(() => {
 }, 15000);
 
 if (history.state) history.replaceState(null, "", location.href);
-if ("serviceWorker" in navigator && !LOCAL) navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator && !LOCAL) navigator.serviceWorker.register("sw.js").catch(() => { /* 控えが作れなくても、電波があれば動く */ });
 findKeys();
 load();
