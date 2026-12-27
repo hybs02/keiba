@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="競馬AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d222b" media="(prefers-color-scheme: dark)">
+<title>競馬AI</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top-bar">
+  <h1 class="top-title">競馬AI</h1>
+  <p id="fresh" class="top-fresh"></p>
+  <button id="reload" type="button" class="round-button" aria-label="新しい予測を読む">↻</button>
+</header>
+<p id="err" class="alert-band" role="alert" hidden></p>
+<p id="notes" class="note-band" hidden></p>
+
+<main>
+  <section id="setup" class="setup-box" hidden>
+    <h2>専用リンクで開いてください</h2>
+    <p>予測は暗号にして置いてあります。受け取った専用リンク（末尾に #k= が付いた物）で開くと読めます。</p>
+    <label for="key-input">リンクか鍵を貼り付ける</label>
+    <input id="key-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="key-save" type="button" class="wide-button">読み込む</button>
+  </section>
+  <p id="loading" class="empty-text" hidden></p>
+  <section id="view-races" hidden></section>
+  <section id="view-proof" hidden></section>
+  <section id="view-record" hidden></section>
+</main>
+
+<nav class="tab-bar" aria-label="画面の切り替え" hidden>
+  <button type="button" data-view="races">予測</button>
+  <button type="button" data-view="proof">買い方の実測</button>
+  <button type="button" data-view="record">予測の記録</button>
+</nav>
+
+<article id="race-page" class="race-page" role="dialog" aria-modal="true" aria-label="レースの予測" hidden></article>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
